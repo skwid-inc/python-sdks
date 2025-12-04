@@ -274,6 +274,29 @@ class AudioStream:
         self._ffi_handle.dispose()
         await self._task
 
+    def drain_buffer(self) -> int:
+        """Drain all buffered audio frames from the stream.
+
+        This method clears accumulated audio frames when the consumer is slow
+        and frames are piling up in the internal buffer. This is useful for
+        preventing memory growth during long-running sessions where the consumer
+        cannot keep up with the audio frame rate.
+
+        Returns:
+            int: The number of frames that were dropped.
+
+        Example:
+            ```python
+            # When you detect the consumer is falling behind
+            dropped = audio_stream.drain_buffer()
+            print(f"Dropped {dropped} buffered frames")
+            ```
+        """
+        req = proto_ffi.FfiRequest()
+        req.drain_audio_stream_buffer.stream_handle = self._ffi_handle.handle
+        resp = FfiClient.instance.request(req)
+        return resp.drain_audio_stream_buffer.frames_dropped
+
     def _is_event(self, e: proto_ffi.FfiEvent) -> bool:
         return e.audio_stream_event.stream_handle == self._ffi_handle.handle
 

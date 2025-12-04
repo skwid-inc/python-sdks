@@ -50,7 +50,7 @@ class TrackKind(_TrackKind, metaclass=_TrackKindEnumTypeWrapper): ...
 KIND_UNKNOWN: TrackKind.ValueType  # 0
 KIND_AUDIO: TrackKind.ValueType  # 1
 KIND_VIDEO: TrackKind.ValueType  # 2
-global___TrackKind = TrackKind
+Global___TrackKind: typing_extensions.TypeAlias = TrackKind
 
 class _TrackSource:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -71,7 +71,7 @@ SOURCE_CAMERA: TrackSource.ValueType  # 1
 SOURCE_MICROPHONE: TrackSource.ValueType  # 2
 SOURCE_SCREENSHARE: TrackSource.ValueType  # 3
 SOURCE_SCREENSHARE_AUDIO: TrackSource.ValueType  # 4
-global___TrackSource = TrackSource
+Global___TrackSource: typing_extensions.TypeAlias = TrackSource
 
 class _StreamState:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -88,7 +88,7 @@ class StreamState(_StreamState, metaclass=_StreamStateEnumTypeWrapper): ...
 STATE_UNKNOWN: StreamState.ValueType  # 0
 STATE_ACTIVE: StreamState.ValueType  # 1
 STATE_PAUSED: StreamState.ValueType  # 2
-global___StreamState = StreamState
+Global___StreamState: typing_extensions.TypeAlias = StreamState
 
 @typing.final
 class CreateVideoTrackRequest(google.protobuf.message.Message):
@@ -109,7 +109,7 @@ class CreateVideoTrackRequest(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["name", b"name", "source_handle", b"source_handle"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["name", b"name", "source_handle", b"source_handle"]) -> None: ...
 
-global___CreateVideoTrackRequest = CreateVideoTrackRequest
+Global___CreateVideoTrackRequest: typing_extensions.TypeAlias = CreateVideoTrackRequest
 
 @typing.final
 class CreateVideoTrackResponse(google.protobuf.message.Message):
@@ -117,16 +117,16 @@ class CreateVideoTrackResponse(google.protobuf.message.Message):
 
     TRACK_FIELD_NUMBER: builtins.int
     @property
-    def track(self) -> global___OwnedTrack: ...
+    def track(self) -> Global___OwnedTrack: ...
     def __init__(
         self,
         *,
-        track: global___OwnedTrack | None = ...,
+        track: Global___OwnedTrack | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["track", b"track"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["track", b"track"]) -> None: ...
 
-global___CreateVideoTrackResponse = CreateVideoTrackResponse
+Global___CreateVideoTrackResponse: typing_extensions.TypeAlias = CreateVideoTrackResponse
 
 @typing.final
 class CreateAudioTrackRequest(google.protobuf.message.Message):
@@ -147,7 +147,7 @@ class CreateAudioTrackRequest(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["name", b"name", "source_handle", b"source_handle"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["name", b"name", "source_handle", b"source_handle"]) -> None: ...
 
-global___CreateAudioTrackRequest = CreateAudioTrackRequest
+Global___CreateAudioTrackRequest: typing_extensions.TypeAlias = CreateAudioTrackRequest
 
 @typing.final
 class CreateAudioTrackResponse(google.protobuf.message.Message):
@@ -155,16 +155,16 @@ class CreateAudioTrackResponse(google.protobuf.message.Message):
 
     TRACK_FIELD_NUMBER: builtins.int
     @property
-    def track(self) -> global___OwnedTrack: ...
+    def track(self) -> Global___OwnedTrack: ...
     def __init__(
         self,
         *,
-        track: global___OwnedTrack | None = ...,
+        track: Global___OwnedTrack | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["track", b"track"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["track", b"track"]) -> None: ...
 
-global___CreateAudioTrackResponse = CreateAudioTrackResponse
+Global___CreateAudioTrackResponse: typing_extensions.TypeAlias = CreateAudioTrackResponse
 
 @typing.final
 class GetStatsRequest(google.protobuf.message.Message):
@@ -180,7 +180,7 @@ class GetStatsRequest(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["track_handle", b"track_handle"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["track_handle", b"track_handle"]) -> None: ...
 
-global___GetStatsRequest = GetStatsRequest
+Global___GetStatsRequest: typing_extensions.TypeAlias = GetStatsRequest
 
 @typing.final
 class GetStatsResponse(google.protobuf.message.Message):
@@ -196,7 +196,7 @@ class GetStatsResponse(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["async_id", b"async_id"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["async_id", b"async_id"]) -> None: ...
 
-global___GetStatsResponse = GetStatsResponse
+Global___GetStatsResponse: typing_extensions.TypeAlias = GetStatsResponse
 
 @typing.final
 class GetStatsCallback(google.protobuf.message.Message):
@@ -219,7 +219,7 @@ class GetStatsCallback(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["async_id", b"async_id", "error", b"error"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["async_id", b"async_id", "error", b"error", "stats", b"stats"]) -> None: ...
 
-global___GetStatsCallback = GetStatsCallback
+Global___GetStatsCallback: typing_extensions.TypeAlias = GetStatsCallback
 
 @typing.final
 class TrackEvent(google.protobuf.message.Message):
@@ -233,7 +233,7 @@ class TrackEvent(google.protobuf.message.Message):
         self,
     ) -> None: ...
 
-global___TrackEvent = TrackEvent
+Global___TrackEvent: typing_extensions.TypeAlias = TrackEvent
 
 @typing.final
 class TrackPublicationInfo(google.protobuf.message.Message):
@@ -252,8 +252,8 @@ class TrackPublicationInfo(google.protobuf.message.Message):
     ENCRYPTION_TYPE_FIELD_NUMBER: builtins.int
     sid: builtins.str
     name: builtins.str
-    kind: global___TrackKind.ValueType
-    source: global___TrackSource.ValueType
+    kind: Global___TrackKind.ValueType
+    source: Global___TrackSource.ValueType
     simulcasted: builtins.bool
     width: builtins.int
     height: builtins.int
@@ -266,8 +266,8 @@ class TrackPublicationInfo(google.protobuf.message.Message):
         *,
         sid: builtins.str | None = ...,
         name: builtins.str | None = ...,
-        kind: global___TrackKind.ValueType | None = ...,
-        source: global___TrackSource.ValueType | None = ...,
+        kind: Global___TrackKind.ValueType | None = ...,
+        source: Global___TrackSource.ValueType | None = ...,
         simulcasted: builtins.bool | None = ...,
         width: builtins.int | None = ...,
         height: builtins.int | None = ...,
@@ -279,7 +279,7 @@ class TrackPublicationInfo(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["encryption_type", b"encryption_type", "height", b"height", "kind", b"kind", "mime_type", b"mime_type", "muted", b"muted", "name", b"name", "remote", b"remote", "sid", b"sid", "simulcasted", b"simulcasted", "source", b"source", "width", b"width"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["encryption_type", b"encryption_type", "height", b"height", "kind", b"kind", "mime_type", b"mime_type", "muted", b"muted", "name", b"name", "remote", b"remote", "sid", b"sid", "simulcasted", b"simulcasted", "source", b"source", "width", b"width"]) -> None: ...
 
-global___TrackPublicationInfo = TrackPublicationInfo
+Global___TrackPublicationInfo: typing_extensions.TypeAlias = TrackPublicationInfo
 
 @typing.final
 class OwnedTrackPublication(google.protobuf.message.Message):
@@ -290,17 +290,17 @@ class OwnedTrackPublication(google.protobuf.message.Message):
     @property
     def handle(self) -> handle_pb2.FfiOwnedHandle: ...
     @property
-    def info(self) -> global___TrackPublicationInfo: ...
+    def info(self) -> Global___TrackPublicationInfo: ...
     def __init__(
         self,
         *,
         handle: handle_pb2.FfiOwnedHandle | None = ...,
-        info: global___TrackPublicationInfo | None = ...,
+        info: Global___TrackPublicationInfo | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["handle", b"handle", "info", b"info"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["handle", b"handle", "info", b"info"]) -> None: ...
 
-global___OwnedTrackPublication = OwnedTrackPublication
+Global___OwnedTrackPublication: typing_extensions.TypeAlias = OwnedTrackPublication
 
 @typing.final
 class TrackInfo(google.protobuf.message.Message):
@@ -314,8 +314,8 @@ class TrackInfo(google.protobuf.message.Message):
     REMOTE_FIELD_NUMBER: builtins.int
     sid: builtins.str
     name: builtins.str
-    kind: global___TrackKind.ValueType
-    stream_state: global___StreamState.ValueType
+    kind: Global___TrackKind.ValueType
+    stream_state: Global___StreamState.ValueType
     muted: builtins.bool
     remote: builtins.bool
     def __init__(
@@ -323,15 +323,15 @@ class TrackInfo(google.protobuf.message.Message):
         *,
         sid: builtins.str | None = ...,
         name: builtins.str | None = ...,
-        kind: global___TrackKind.ValueType | None = ...,
-        stream_state: global___StreamState.ValueType | None = ...,
+        kind: Global___TrackKind.ValueType | None = ...,
+        stream_state: Global___StreamState.ValueType | None = ...,
         muted: builtins.bool | None = ...,
         remote: builtins.bool | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["kind", b"kind", "muted", b"muted", "name", b"name", "remote", b"remote", "sid", b"sid", "stream_state", b"stream_state"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["kind", b"kind", "muted", b"muted", "name", b"name", "remote", b"remote", "sid", b"sid", "stream_state", b"stream_state"]) -> None: ...
 
-global___TrackInfo = TrackInfo
+Global___TrackInfo: typing_extensions.TypeAlias = TrackInfo
 
 @typing.final
 class OwnedTrack(google.protobuf.message.Message):
@@ -342,17 +342,17 @@ class OwnedTrack(google.protobuf.message.Message):
     @property
     def handle(self) -> handle_pb2.FfiOwnedHandle: ...
     @property
-    def info(self) -> global___TrackInfo: ...
+    def info(self) -> Global___TrackInfo: ...
     def __init__(
         self,
         *,
         handle: handle_pb2.FfiOwnedHandle | None = ...,
-        info: global___TrackInfo | None = ...,
+        info: Global___TrackInfo | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["handle", b"handle", "info", b"info"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["handle", b"handle", "info", b"info"]) -> None: ...
 
-global___OwnedTrack = OwnedTrack
+Global___OwnedTrack: typing_extensions.TypeAlias = OwnedTrack
 
 @typing.final
 class LocalTrackMuteRequest(google.protobuf.message.Message):
@@ -373,7 +373,7 @@ class LocalTrackMuteRequest(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["mute", b"mute", "track_handle", b"track_handle"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["mute", b"mute", "track_handle", b"track_handle"]) -> None: ...
 
-global___LocalTrackMuteRequest = LocalTrackMuteRequest
+Global___LocalTrackMuteRequest: typing_extensions.TypeAlias = LocalTrackMuteRequest
 
 @typing.final
 class LocalTrackMuteResponse(google.protobuf.message.Message):
@@ -389,7 +389,7 @@ class LocalTrackMuteResponse(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["muted", b"muted"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["muted", b"muted"]) -> None: ...
 
-global___LocalTrackMuteResponse = LocalTrackMuteResponse
+Global___LocalTrackMuteResponse: typing_extensions.TypeAlias = LocalTrackMuteResponse
 
 @typing.final
 class EnableRemoteTrackRequest(google.protobuf.message.Message):
@@ -410,7 +410,7 @@ class EnableRemoteTrackRequest(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["enabled", b"enabled", "track_handle", b"track_handle"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["enabled", b"enabled", "track_handle", b"track_handle"]) -> None: ...
 
-global___EnableRemoteTrackRequest = EnableRemoteTrackRequest
+Global___EnableRemoteTrackRequest: typing_extensions.TypeAlias = EnableRemoteTrackRequest
 
 @typing.final
 class EnableRemoteTrackResponse(google.protobuf.message.Message):
@@ -426,7 +426,7 @@ class EnableRemoteTrackResponse(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["enabled", b"enabled"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["enabled", b"enabled"]) -> None: ...
 
-global___EnableRemoteTrackResponse = EnableRemoteTrackResponse
+Global___EnableRemoteTrackResponse: typing_extensions.TypeAlias = EnableRemoteTrackResponse
 
 @typing.final
 class SetTrackSubscriptionPermissionsRequest(google.protobuf.message.Message):
@@ -438,18 +438,18 @@ class SetTrackSubscriptionPermissionsRequest(google.protobuf.message.Message):
     local_participant_handle: builtins.int
     all_participants_allowed: builtins.bool
     @property
-    def permissions(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___ParticipantTrackPermission]: ...
+    def permissions(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___ParticipantTrackPermission]: ...
     def __init__(
         self,
         *,
         local_participant_handle: builtins.int | None = ...,
         all_participants_allowed: builtins.bool | None = ...,
-        permissions: collections.abc.Iterable[global___ParticipantTrackPermission] | None = ...,
+        permissions: collections.abc.Iterable[Global___ParticipantTrackPermission] | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["all_participants_allowed", b"all_participants_allowed", "local_participant_handle", b"local_participant_handle"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["all_participants_allowed", b"all_participants_allowed", "local_participant_handle", b"local_participant_handle", "permissions", b"permissions"]) -> None: ...
 
-global___SetTrackSubscriptionPermissionsRequest = SetTrackSubscriptionPermissionsRequest
+Global___SetTrackSubscriptionPermissionsRequest: typing_extensions.TypeAlias = SetTrackSubscriptionPermissionsRequest
 
 @typing.final
 class ParticipantTrackPermission(google.protobuf.message.Message):
@@ -476,7 +476,7 @@ class ParticipantTrackPermission(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["allow_all", b"allow_all", "participant_identity", b"participant_identity"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["allow_all", b"allow_all", "allowed_track_sids", b"allowed_track_sids", "participant_identity", b"participant_identity"]) -> None: ...
 
-global___ParticipantTrackPermission = ParticipantTrackPermission
+Global___ParticipantTrackPermission: typing_extensions.TypeAlias = ParticipantTrackPermission
 
 @typing.final
 class SetTrackSubscriptionPermissionsResponse(google.protobuf.message.Message):
@@ -486,4 +486,4 @@ class SetTrackSubscriptionPermissionsResponse(google.protobuf.message.Message):
         self,
     ) -> None: ...
 
-global___SetTrackSubscriptionPermissionsResponse = SetTrackSubscriptionPermissionsResponse
+Global___SetTrackSubscriptionPermissionsResponse: typing_extensions.TypeAlias = SetTrackSubscriptionPermissionsResponse

@@ -52,7 +52,7 @@ PARTICIPANT_KIND_INGRESS: ParticipantKind.ValueType  # 1
 PARTICIPANT_KIND_EGRESS: ParticipantKind.ValueType  # 2
 PARTICIPANT_KIND_SIP: ParticipantKind.ValueType  # 3
 PARTICIPANT_KIND_AGENT: ParticipantKind.ValueType  # 4
-global___ParticipantKind = ParticipantKind
+Global___ParticipantKind: typing_extensions.TypeAlias = ParticipantKind
 
 class _DisconnectReason:
     ValueType = typing.NewType("ValueType", builtins.int)
@@ -117,7 +117,7 @@ USER_REJECTED: DisconnectReason.ValueType  # 12
 """SIP callee rejected the call (busy)"""
 SIP_TRUNK_FAILURE: DisconnectReason.ValueType  # 13
 """SIP protocol failure or unexpected response"""
-global___DisconnectReason = DisconnectReason
+Global___DisconnectReason: typing_extensions.TypeAlias = DisconnectReason
 
 @typing.final
 class ParticipantInfo(google.protobuf.message.Message):
@@ -151,8 +151,8 @@ class ParticipantInfo(google.protobuf.message.Message):
     name: builtins.str
     identity: builtins.str
     metadata: builtins.str
-    kind: global___ParticipantKind.ValueType
-    disconnect_reason: global___DisconnectReason.ValueType
+    kind: Global___ParticipantKind.ValueType
+    disconnect_reason: Global___DisconnectReason.ValueType
     @property
     def attributes(self) -> google.protobuf.internal.containers.ScalarMap[builtins.str, builtins.str]: ...
     def __init__(
@@ -163,13 +163,13 @@ class ParticipantInfo(google.protobuf.message.Message):
         identity: builtins.str | None = ...,
         metadata: builtins.str | None = ...,
         attributes: collections.abc.Mapping[builtins.str, builtins.str] | None = ...,
-        kind: global___ParticipantKind.ValueType | None = ...,
-        disconnect_reason: global___DisconnectReason.ValueType | None = ...,
+        kind: Global___ParticipantKind.ValueType | None = ...,
+        disconnect_reason: Global___DisconnectReason.ValueType | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["disconnect_reason", b"disconnect_reason", "identity", b"identity", "kind", b"kind", "metadata", b"metadata", "name", b"name", "sid", b"sid"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["attributes", b"attributes", "disconnect_reason", b"disconnect_reason", "identity", b"identity", "kind", b"kind", "metadata", b"metadata", "name", b"name", "sid", b"sid"]) -> None: ...
 
-global___ParticipantInfo = ParticipantInfo
+Global___ParticipantInfo: typing_extensions.TypeAlias = ParticipantInfo
 
 @typing.final
 class OwnedParticipant(google.protobuf.message.Message):
@@ -180,14 +180,14 @@ class OwnedParticipant(google.protobuf.message.Message):
     @property
     def handle(self) -> handle_pb2.FfiOwnedHandle: ...
     @property
-    def info(self) -> global___ParticipantInfo: ...
+    def info(self) -> Global___ParticipantInfo: ...
     def __init__(
         self,
         *,
         handle: handle_pb2.FfiOwnedHandle | None = ...,
-        info: global___ParticipantInfo | None = ...,
+        info: Global___ParticipantInfo | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["handle", b"handle", "info", b"info"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["handle", b"handle", "info", b"info"]) -> None: ...
 
-global___OwnedParticipant = OwnedParticipant
+Global___OwnedParticipant: typing_extensions.TypeAlias = OwnedParticipant

@@ -16,7 +16,7 @@
 # This script requires protobuf-compiler and https://github.com/nipunn1313/mypy-protobuf
 # (Used by the build-rtc CI)
 
-FFI_PROTOCOL=./rust-sdks/livekit-ffi/protocol
+FFI_PROTOCOL=/home/ubuntu/workspace/rust-sdks/livekit-ffi/protocol
 FFI_OUT_PYTHON=./livekit/rtc/_proto
 
 # ffi

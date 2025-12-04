@@ -19,7 +19,13 @@ limitations under the License.
 import builtins
 import google.protobuf.descriptor
 import google.protobuf.message
+import sys
 import typing
+
+if sys.version_info >= (3, 10):
+    import typing as typing_extensions
+else:
+    import typing_extensions
 
 DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
 
@@ -42,7 +48,7 @@ class EnableRemoteTrackPublicationRequest(google.protobuf.message.Message):
     def HasField(self, field_name: typing.Literal["enabled", b"enabled", "track_publication_handle", b"track_publication_handle"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["enabled", b"enabled", "track_publication_handle", b"track_publication_handle"]) -> None: ...
 
-global___EnableRemoteTrackPublicationRequest = EnableRemoteTrackPublicationRequest
+Global___EnableRemoteTrackPublicationRequest: typing_extensions.TypeAlias = EnableRemoteTrackPublicationRequest
 
 @typing.final
 class EnableRemoteTrackPublicationResponse(google.protobuf.message.Message):
@@ -52,7 +58,7 @@ class EnableRemoteTrackPublicationResponse(google.protobuf.message.Message):
         self,
     ) -> None: ...
 
-global___EnableRemoteTrackPublicationResponse = EnableRemoteTrackPublicationResponse
+Global___EnableRemoteTrackPublicationResponse: typing_extensions.TypeAlias = EnableRemoteTrackPublicationResponse
 
 @typing.final
 class UpdateRemoteTrackPublicationDimensionRequest(google.protobuf.message.Message):
@@ -76,7 +82,7 @@ class UpdateRemoteTrackPublicationDimensionRequest(google.protobuf.message.Messa
     def HasField(self, field_name: typing.Literal["height", b"height", "track_publication_handle", b"track_publication_handle", "width", b"width"]) -> builtins.bool: ...
     def ClearField(self, field_name: typing.Literal["height", b"height", "track_publication_handle", b"track_publication_handle", "width", b"width"]) -> None: ...
 
-global___UpdateRemoteTrackPublicationDimensionRequest = UpdateRemoteTrackPublicationDimensionRequest
+Global___UpdateRemoteTrackPublicationDimensionRequest: typing_extensions.TypeAlias = UpdateRemoteTrackPublicationDimensionRequest
 
 @typing.final
 class UpdateRemoteTrackPublicationDimensionResponse(google.protobuf.message.Message):
@@ -86,4 +92,4 @@ class UpdateRemoteTrackPublicationDimensionResponse(google.protobuf.message.Mess
         self,
     ) -> None: ...
 
-global___UpdateRemoteTrackPublicationDimensionResponse = UpdateRemoteTrackPublicationDimensionResponse
+Global___UpdateRemoteTrackPublicationDimensionResponse: typing_extensions.TypeAlias = UpdateRemoteTrackPublicationDimensionResponse
